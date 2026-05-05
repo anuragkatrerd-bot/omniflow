@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniFlow | Unified Visual Programming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231c1c1f%22/><path d=%22M30 50 Q50 25 70 50 Q50 75 30 50%22 fill=%22none%22 stroke=%22%2310b981%22 stroke-width=%228%22/></svg>">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Activity Bar -->
+        <aside class="activity-bar">
+            <div class="activity-top">
+                <button class="activity-item active" data-lang="all" title="All Languages">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </button>
+                <div class="activity-divider"></div>
+                <button class="activity-item" data-lang="python" title="Python"><span class="lang-code">PY</span></button>
+                <button class="activity-item" data-lang="html" title="HTML / CSS"><span class="lang-code">HT</span></button>
+                <button class="activity-item" data-lang="sql" title="SQL"><span class="lang-code">SQ</span></button>
+                <button class="activity-item" data-lang="c" title="C / C++"><span class="lang-code">C</span></button>
+            </div>
+            <div class="activity-bottom">
+                <button class="activity-item" id="theme-toggle-btn" title="Toggle Theme">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo"><h1>OmniFlow</h1></div>
+            </div>
+
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" id="snippet-search" placeholder="Search blocks...">
+                </div>
+            </div>
+
+            <nav class="categories" id="sidebar-categories"></nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">U</div>
+                    <div class="user-info">
+                        <span id="display-username">User</span>
+                        <span class="user-tier">Pro Plan</span>
+                    </div>
+                    <button id="logout-btn" class="icon-btn-small" style="margin-left:auto;" title="Sign Out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <header class="navbar">
+                <div class="nav-left">
+                    <div class="project-title-group">
+                        <input type="text" id="project-name-input" value="Untitled Project" class="project-name-edit">
+                        <div class="status-indicator">
+                            <div class="status-dot-green"></div>
+                            <span class="save-status" id="save-status">Saved</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-center">
+                    <div class="toolbar-group">
+                        <button class="icon-btn" id="undo-btn" title="Undo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg></button>
+                        <button class="icon-btn" id="redo-btn" title="Redo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"/></svg></button>
+                        <div class="divider"></div>
+                        <button class="icon-btn danger" id="clear-canvas" title="Clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-ghost" id="new-project-btn">+ New</button>
+                    <button class="btn btn-ghost" id="open-projects-btn">Projects</button>
+                    <button class="btn btn-secondary" id="save-project-btn">Save</button>
+                    <button class="btn btn-secondary" id="export-app-btn">Export</button>
+                    <button class="btn btn-primary" id="generate-code-btn">Generate</button>
+                </div>
+            </header>
+
+            <div class="workspace-layout">
+                <div id="pipeline-canvas" class="canvas">
+                    <div id="canvas-content">
+                        <svg id="svg-connections" style="width:100%;height:100%;position:absolute;pointer-events:none;"></svg>
+                    </div>
+                    <div class="empty-state" id="empty-state">
+                        <h3>Canvas is empty</h3>
+                        <p>Drag blocks from the sidebar, or let AI build it for you.</p>
+                        <button class="btn btn-primary" id="ai-builder-btn" style="pointer-events:auto;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            Build with AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Properties Panel (hidden by default) -->
+                <aside class="properties-panel" id="properties-panel" style="display:none;">
+                    <div class="preview-header">
+                        <h3>Properties</h3>
+                        <button class="icon-btn-small" id="close-properties"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                    </div>
+                    <div class="properties-content" id="properties-content">
+                        <div class="empty-properties">Select a node to edit.</div>
+                    </div>
+                </aside>
+
+                <!-- Code Output Panel (docked right) -->
+                <aside class="code-preview" id="code-preview-panel">
+                    <div class="preview-header">
+                        <h3>Output</h3>
+                    </div>
+                    <div class="code-container">
+                        <pre id="generated-code-display" class="code-content"># Generated code appears here</pre>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Sign in to OmniFlow</h2>
+                <p id="auth-subtitle">Welcome back. Enter your details below.</p>
+            </div>
+            <div class="auth-body">
+                <div class="input-group"><label>Username</label><input type="text" id="username" placeholder="Enter username"></div>
+                <div class="input-group"><label>Password</label><input type="password" id="password" placeholder="Enter password"></div>
+                <button class="btn btn-primary w-full" id="auth-submit">Sign in</button>
+                <div class="auth-footer">
+                    <span class="text-muted">No account?</span>
+                    <a href="#" id="auth-toggle" class="auth-link">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Drawer -->
+    <div id="projects-drawer" class="drawer-overlay">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h2>Your Projects</h2>
+                <button class="icon-btn" id="close-drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+            </div>
+            <div id="projects-list" class="projects-grid"></div>
+        </div>
+    </div>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="auth-overlay">
+        <div class="auth-card" style="max-width:480px;">
+            <div class="auth-header">
+                <h2>AI Pipeline Builder</h2>
+                <p>Describe what you want to build.</p>
+            </div>
+            <div class="auth-body">
+                <div class="input-group"><textarea id="ai-prompt" rows="4" placeholder="e.g. Build a data pipeline that reads CSV, cleans nulls, and exports..." style="resize:none;"></textarea></div>
+                <button class="btn btn-primary w-full" id="ai-submit">Generate Pipeline</button>
+                <button class="btn btn-ghost w-full" id="ai-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="ai-chat-widget" class="chat-widget collapsed">
+        <div class="chat-header" id="chat-header-area">
+            <span style="font-size:0.8rem;font-weight:500;display:flex;align-items:center;gap:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                AI Assistant
+            </span>
+            <button class="icon-btn-small"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">Hello! I can help you build Python scripts, HTML frontends, or SQL queries. Describe your flow.</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input-field" placeholder="Ask me anything...">
+            <button id="chat-send-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

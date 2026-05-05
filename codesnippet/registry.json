@@ -1,0 +1,107 @@
+{
+    "snippets": [
+        {
+            "id": "csv_input",
+            "name": "CSV Reader",
+            "category": "Data Inputs",
+            "type": "input",
+            "icon": "file",
+            "language": "python",
+            "file": "input_parameter/csv_input.py",
+            "function": "read_csv",
+            "description": "Reads standard CSV files using Pandas",
+            "params": [{"name": "file_path", "type": "string", "default": "data.csv"}]
+        },
+        {
+            "id": "excel_input",
+            "name": "Excel Reader",
+            "category": "Data Inputs",
+            "type": "input",
+            "icon": "chart",
+            "language": "python",
+            "file": "input_parameter/excel_input.py",
+            "function": "read_excel",
+            "description": "Reads .xlsx and .xls files"
+        },
+        {
+            "id": "drop_nulls",
+            "name": "Drop Nulls",
+            "category": "Data Cleaning",
+            "type": "process",
+            "icon": "trash",
+            "language": "python",
+            "file": "data_cleaning/drop_nulls.py",
+            "function": "drop_missing_values",
+            "description": "Drops rows with missing values"
+        },
+        {
+            "id": "train_test_split",
+            "name": "Train/Test Split",
+            "category": "Machine Learning",
+            "type": "process",
+            "icon": "scissors",
+            "language": "python",
+            "file": "machine_learning/train_test_split.py",
+            "function": "split_data",
+            "description": "Splits data into 80/20 train/test sets"
+        },
+        {
+            "id": "csv_download",
+            "name": "CSV Exporter",
+            "category": "Data Outputs",
+            "type": "download",
+            "icon": "download",
+            "language": "python",
+            "file": "download_parameter/csv_download.py",
+            "function": "save_to_csv",
+            "description": "Exports data to a CSV file"
+        },
+        {
+            "id": "http_request",
+            "name": "HTTP Request",
+            "category": "Web & APIs",
+            "type": "process",
+            "icon": "globe",
+            "language": "python",
+            "file": "api/http_request.py",
+            "function": "make_get_request",
+            "description": "Makes a GET request to an API",
+            "params": [{"name": "url", "type": "string", "default": "https://jsonplaceholder.typicode.com/todos/1"}]
+        },
+        {
+            "id": "html_template",
+            "name": "HTML Layout",
+            "category": "Frontend",
+            "type": "input",
+            "icon": "globe",
+            "language": "html",
+            "file": "frontend/layout.html",
+            "function": "render",
+            "description": "HTML structure for the app",
+            "params": [{"name": "title", "type": "string", "default": "My App"}]
+        },
+        {
+            "id": "sql_select",
+            "name": "SQL Select",
+            "category": "Database",
+            "type": "process",
+            "icon": "database",
+            "language": "sql",
+            "file": "db/select.sql",
+            "function": "query",
+            "description": "SQL SELECT statement",
+            "params": [{"name": "table", "type": "string", "default": "users"}]
+        },
+        {
+            "id": "c_print",
+            "name": "C Print Pattern",
+            "category": "Legacy C",
+            "type": "process",
+            "icon": "terminal",
+            "language": "c",
+            "file": "custom_ai/print_pattern.c",
+            "function": "print_pattern",
+            "description": "C pattern printer"
+        }
+    ]
+}
